@@ -18,6 +18,19 @@ python3 -m unittest
 
 正常样例首条结果为 `SE-C12`。异常样例结果为空或需澄清。
 
+## 新版目录观察交班
+
+`app/handover.py` 用确定性的 60,000 次曝光台账（东门/西门/南门 × 旧版/新版）复算站点完成率与空结果率，并生成交班文档：
+
+```sh
+python3 -m app --db data/handover.sqlite3 handover --rebuild \
+  --json reports/handover-readback-2026-12-08.json \
+  --markdown docs/handover-2026-12-08.md
+python3 -m unittest tests.test_handover -v
+```
+
+回算在单个只读事务内钉住一个完整 release generation 并复核快照 checksum；同一回执重试经 `responses` 主键与幂等语义只计一次；命令附带发布失败/回滚与回读并发演练，并按 10 秒、256 MiB 预算校验。交班结论与逐站回读见 `docs/handover-2026-12-08.md`。
+
 ## 业务流程
 
 - 从二维码或口头名称解析型号

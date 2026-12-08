@@ -36,6 +36,13 @@ def parser():
     changes.add_argument("--limit", type=int, default=25)
     events = commands.add_parser("audit", help="Read the mutation trail")
     events.add_argument("--after", type=int, default=0)
+    handover = commands.add_parser("handover", help="Build and read back the station observation handover")
+    handover.add_argument("--rebuild", action="store_true",
+                          help="Delete the handover database and rebuild the deterministic 60k-exposure ledger")
+    handover.add_argument("--no-drill", action="store_true",
+                          help="Skip the concurrent publish/rollback readback drill")
+    handover.add_argument("--json", default=None, help="Write the machine-readable readback JSON here")
+    handover.add_argument("--markdown", default=None, help="Write the Markdown handover report here")
     serve = commands.add_parser("serve", help="Start the standard-library HTTP service")
     serve.add_argument("--host", default="127.0.0.1")
     serve.add_argument("--port", default=8000, type=int)
