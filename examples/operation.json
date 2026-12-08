@@ -1,0 +1,8 @@
+{
+  "command": "revoke-reference",
+  "expected_generation": 1,
+  "payload": {
+    "id": "SE-W-WASH",
+    "edition": 1
+  }
+}
